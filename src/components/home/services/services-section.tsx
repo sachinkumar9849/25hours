@@ -88,11 +88,8 @@ export function ServicesSection() {
             "flex flex-col items-center gap-[calc(var(--cap-height)*0.129)] [--cap-height:13vw] md:[--cap-height:max(6.71vw,72px)]",
           )}
         >
-          <span className="sr-only">Helping you rise above the current</span>
-          {/* One cap height; the middle line is set wider, like the reference's extended cut. */}
-          <DisplayLine className="[--display-condense:0.893]">Helping you</DisplayLine>
-          <DisplayLine className="[--display-condense:1.226]">Rise above</DisplayLine>
-          <DisplayLine className="[--display-condense:0.893]">The current</DisplayLine>
+          <span className="sr-only">What we do</span>
+          <DisplayLine className="[--display-condense:0.893]">What we do</DisplayLine>
         </h2>
 
         <p className={cn(styles.trim, "mt-10 w-4/5 text-sm leading-normal md:mt-[119px] md:w-[max(29%,24rem)] md:text-base")}>

@@ -1,0 +1,39 @@
+/* Text boxes run from cap top to baseline, so spacing is measured from the ink. */
+.trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * On desktop each figure shows at 25% until its top passes ~75% of the
+ * viewport (<LightUp>), then turns full white; it dims again when scrolled
+ * back below. Smaller screens always show it in full, like the reference.
+ */
+.figure {
+  transition: opacity 0.4s ease-out;
+}
+
+@media (min-width: 1024px) {
+  [data-light-ready] .figure:not([data-lit]) {
+    opacity: 0.25;
+  }
+}
+
+/* Headline fades in once 40% of it is on screen (replays after it leaves through the bottom). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] .headline:not([data-entered]) {
+    opacity: 0;
+  }
+
+  .headline[data-entered] {
+    animation: fade-in 1.25s ease both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

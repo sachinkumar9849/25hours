@@ -1,5 +1,6 @@
 import { ClientsSection } from "@/components/home/clients/clients-section";
 import { HeroBanner } from "@/components/home/hero/hero-banner";
+import { ResultsSection } from "@/components/home/results/results-section";
 import { WorkReel } from "@/components/home/reel/work-reel";
 import { ServicesSection } from "@/components/home/services/services-section";
 import { StatementSection } from "@/components/home/statement/statement-section";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <ServicesSection />
       <WorkReel />
       <ClientsSection />
+      <ResultsSection />
     </>
   );
 }

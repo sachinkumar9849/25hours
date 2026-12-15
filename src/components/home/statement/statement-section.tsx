@@ -5,6 +5,8 @@ import animation2d from "@/assets/images/statement/2DAnimation.webp";
 import applicationDevelopment from "@/assets/images/statement/ApplicationDevelopment.webp";
 import brandIdentity from "@/assets/images/statement/BrandIdentity.webp";
 import packaging from "@/assets/images/statement/Packaging.webp";
+import seoAso from "@/assets/images/statement/SEOASO.webp";
+import webDevelopment from "@/assets/images/statement/WebDevelopment1.webp";
 import { ScrollScene } from "@/components/ui/scroll-scene";
 import { splitWords } from "@/lib/split-words";
 import styles from "./statement.module.css";
@@ -75,6 +77,24 @@ const CARDS: StatementCard[] = [
     size: "lg",
     top: "42.83vw",
   },
+  {
+    image: webDevelopment,
+    label: "Web Development",
+    description: "Website design and build for a professional cleaning company",
+    href: "/work/web-development",
+    side: "left",
+    size: "sm",
+    top: "61.2vw",
+  },
+  {
+    image: seoAso,
+    label: "SEO and ASO",
+    description: "Search and channel growth, tracked from rankings to revenue",
+    href: "/work/seo-and-aso",
+    side: "right",
+    size: "sm",
+    top: "68vw",
+  },
 ];
 
 const { lines: LINES, count: WORD_COUNT } = splitWords(STATEMENT_LINES);
@@ -85,7 +105,7 @@ const { lines: LINES, count: WORD_COUNT } = splitWords(STATEMENT_LINES);
  */
 export function StatementSection() {
   return (
-    <section className="relative pt-20 pb-20 md:pt-[10vw] md:pb-[12vw]">
+    <section className="relative pt-20 pb-20 md:pt-[10vw] md:pb-[calc(9vw+22lvh)]">
       <ScrollScene className="relative">
         <p
           data-scroll-target

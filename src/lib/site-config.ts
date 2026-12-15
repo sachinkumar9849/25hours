@@ -35,7 +35,6 @@ export const siteConfig: SiteConfig = {
     { label: "About Us", href: "/about" },
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
-    { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
   ],

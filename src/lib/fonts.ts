@@ -1,4 +1,4 @@
-import { Anton, Inter } from "next/font/google";
+import { Anton, Inter, Quicksand } from "next/font/google";
 
 /**
  * UI / body typeface. The optical-size axis is included so large text
@@ -17,4 +17,15 @@ export const fontDisplay = Anton({
   subsets: ["latin"],
   variable: "--font-anton",
   display: "swap",
+});
+
+/**
+ * Rounded geometric face matching the hourglass "25" mark, for the footer
+ * wordmark. Below the fold, so it is not preloaded.
+ */
+export const fontBrand = Quicksand({
+  subsets: ["latin"],
+  variable: "--font-quicksand",
+  display: "swap",
+  preload: false,
 });

@@ -98,20 +98,22 @@ export function SiteFooter() {
 
         {/*
           The hourglass "25" mark beside HOURS, together 87% of the content width.
-          The mark is one cap height tall (Inter's cap is 0.7275em); the PNG's
-          transparent bottom rows are cropped off so its ink sits on the baseline.
+          HOURS is set in Quicksand, the rounded geometric face of the logo's
+          "Hours", at the logo's weight. The mark is one cap height tall
+          (Quicksand's cap is 0.7em); the PNG's transparent bottom rows are
+          cropped off so its ink sits on the baseline.
         */}
         <div
           aria-hidden
-          className="flex items-end justify-center gap-[0.2em] border-y border-white/10 pt-[max(32px,6.4cqi)] pb-[max(30px,6.1cqi)] text-[19.45cqi] leading-none"
+          className="flex items-end justify-center gap-[0.2em] border-y border-white/10 pt-[max(32px,6.4cqi)] pb-[max(30px,6.1cqi)] text-[19.5cqi] leading-none"
         >
           <Image
             src={hourglassMark}
             alt=""
-            sizes="(min-width: 1552px) 255px, 18vw"
-            className="aspect-[446/360] h-[0.7275em] w-auto object-cover object-top"
+            sizes="(min-width: 1552px) 245px, 17vw"
+            className="aspect-[446/360] h-[0.7em] w-auto object-cover object-top"
           />
-          <p className={`${TRIM} font-extrabold tracking-[-0.02em]`}>HOURS</p>
+          <p className={`${TRIM} font-brand font-[450]`}>HOURS</p>
         </div>
 
         <div className="flex flex-col-reverse items-start gap-5 pt-[25px] pb-10 sm:flex-row sm:items-center sm:justify-between">

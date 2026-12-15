@@ -1,4 +1,3 @@
-import { AboutSection } from "@/components/home/about/about-section";
 import { HeroBanner } from "@/components/home/hero/hero-banner";
 import { WorkReel } from "@/components/home/reel/work-reel";
 import { ServicesSection } from "@/components/home/services/services-section";
@@ -13,7 +12,6 @@ export default function HomePage() {
       <StatementSection />
       <ServicesSection />
       <WorkReel />
-      <AboutSection />
     </>
   );
 }

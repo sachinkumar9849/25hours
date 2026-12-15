@@ -5,6 +5,8 @@
   /* Brand palette: red + white. */
   --color-brand: #980001;
   --color-brand-foreground: #ffffff;
+  /* Brand red lifted for small text on ink (#980001 is ~2:1 there; this is 5.3:1). */
+  --color-brand-bright: #f0464d;
   /* Hairlines used for the header divider and background grid / rings. */
   --color-hairline: rgb(255 255 255 / 0.09);
   --color-line: rgb(255 255 255 / 0.15);

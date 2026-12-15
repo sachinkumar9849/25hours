@@ -9,10 +9,15 @@ type SiteConfig = {
   logo: { src: string; width: number; height: number };
   nav: readonly NavItem[];
   cta: NavItem;
-  /** Footer link columns, left to right. */
-  footerNav: readonly (readonly NavItem[])[];
-  privacy: NavItem;
+  /** Footer "Pages" column. */
+  footerNav: readonly NavItem[];
+  contact: { email: string; phone: string; address: readonly string[] };
+  social: readonly SocialLink[];
 };
+
+export type SocialNetwork = "linkedin" | "facebook" | "instagram" | "tiktok";
+
+export type SocialLink = { network: SocialNetwork; label: string; href: string };
 
 /** Single source of truth for global, site-wide content. */
 export const siteConfig: SiteConfig = {
@@ -27,19 +32,24 @@ export const siteConfig: SiteConfig = {
   ],
   cta: { label: "Work with us", href: "/contact" },
   footerNav: [
-    [
-      { label: "Services", href: "/services" },
-      { label: "Work", href: "/work" },
-    ],
-    [
-      { label: "Insights", href: "/insights" },
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
-    [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms of Service", href: "/terms-of-service" },
-    ],
+    { label: "About Us", href: "/about" },
+    { label: "Work", href: "/work" },
+    { label: "Services", href: "/services" },
+    { label: "Insights", href: "/insights" },
+    { label: "Contact", href: "/contact" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
   ],
-  privacy: { label: "Privacy Policy", href: "/privacy-policy" },
+  // PLACEHOLDER: replace with 25 Hours' real email, phone and address.
+  contact: {
+    email: "hello@example.com",
+    phone: "+000 000 000 0000",
+    address: ["25 Hours", "Street address, City"],
+  },
+  // PLACEHOLDER: replace each "#" with the 25 Hours profile URL.
+  social: [
+    { network: "linkedin", label: "LinkedIn", href: "#" },
+    { network: "facebook", label: "Facebook", href: "#" },
+    { network: "instagram", label: "Instagram", href: "#" },
+    { network: "tiktok", label: "TikTok", href: "#" },
+  ],
 };

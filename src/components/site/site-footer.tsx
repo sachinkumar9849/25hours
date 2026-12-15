@@ -1,14 +1,15 @@
 import { cacheLife } from "next/cache";
-import Form from "next/form";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
-import { SiteLogo } from "./site-logo";
+import { cn } from "@/lib/utils";
+import { SocialIcon } from "./social-icon";
+import styles from "./site-footer.module.css";
 
 /* Text boxes trimmed to cap height / baseline, so spacing is measured from the ink. */
 const TRIM = "[text-box:trim-both_cap_alphabetic]";
 
-const LINK =
-  "relative after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100";
+const TEXT_LINK = "transition-colors duration-200 hover:text-brand-bright focus-visible:text-brand-bright";
 
 /** The year, refreshed daily: rendering the current time needs a cache (Cache Components). */
 async function CurrentYear() {
@@ -17,80 +18,108 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
+function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className={`${TRIM} text-sm text-brand-bright`}>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
 /*
- * From a 1905px-wide reference: three link columns, a "Planning a project?"
- * column with an email field, and the logo with the copyright at the bottom
- * left. Phones stack the email column and logo under the links.
- *
- * The email field hands the address to the contact page (/contact?email=…)
- * until there's a mailing list to subscribe it to.
+ * Laid out after the Mantra Ideas footer (1452px content at 1889px): a
+ * "project idea?" call to action beside Pages / Contact / Address columns,
+ * the name set large between two hairlines, then copyright and socials.
  */
 export function SiteFooter() {
-  const { footerNav, privacy, cta, name } = siteConfig;
+  const { footerNav, contact, social, cta, name } = siteConfig;
 
   return (
-    <footer className="relative bg-ink px-5 pt-10 pb-5 text-white md:px-[50px] lg:pt-20 lg:pb-16">
-      <div className="grid grid-cols-3 gap-x-5 gap-y-10 lg:grid-cols-[21fr_21fr_21.4fr_36.6fr] lg:gap-x-0 lg:gap-y-0">
-        <nav aria-label="Footer" className="col-span-3 grid grid-cols-subgrid">
-          {footerNav.map((column, index) => (
-            <ul key={index} className="flex flex-col gap-3 pr-2 lg:gap-[25px] lg:pr-[50px]">
-              {column.map((item) => (
-                <li key={item.href} className="text-xs leading-tight font-medium tracking-[1px] uppercase lg:text-sm lg:leading-none">
-                  <Link href={item.href} className={LINK}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </nav>
-
-        <div className="col-span-3 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:-mt-1">
-          <h2 className={`${TRIM} text-[28px] leading-[1.3] lg:text-5xl lg:leading-[1.2]`}>
-            Planning a Project?
-          </h2>
-          <p className={`${TRIM} mt-4 text-sm leading-[1.3] tracking-[0.01em] text-pretty lg:mt-[31px] lg:text-base`}>
-            Start with your email and tell us about your brand, your goals and where you want to grow.
-          </p>
-
-          <Form action={cta.href} className="mt-5 flex max-w-[596px] items-end gap-[21px] lg:mt-[30px]">
-            <label htmlFor="footer-email" className="sr-only">
-              Email
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder="Email"
-              className="h-14 min-w-0 flex-1 rounded-none border-b border-white bg-transparent pt-[17px] pb-[11px] pl-2.5 text-sm tracking-[0.025em] text-white outline-none placeholder:text-white/50 focus-visible:shadow-[0_1px_0_0_white] lg:h-[70px] lg:pt-[23px] lg:pb-[17px]"
-            />
-            <button
-              type="submit"
-              aria-label="Continue"
-              className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors duration-200 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:size-[70px]"
+    <footer className={cn(styles.glow, "relative overflow-hidden bg-ink text-white")}>
+      <div className="@container mx-auto max-w-[1552px] px-5 md:px-[50px]">
+        <div className="flex flex-col gap-12 pt-16 pb-12 lg:flex-row lg:justify-between lg:gap-10 lg:pt-20 lg:pb-[61px]">
+          <div className="lg:mt-1">
+            <h2 className={`${TRIM} text-[28px] leading-[1.14] tracking-[-0.01em] md:text-4xl`}>
+              <span className="block">You have a project idea?</span>
+              <span className="block">Let’s talk about it!</span>
+            </h2>
+            <Link
+              href={cta.href}
+              className="mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <svg aria-hidden viewBox="0 0 18 18" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M2 9h13M10 4l5 5-5 5" />
-              </svg>
-            </button>
-          </Form>
-
-          <p className={`${TRIM} mt-5 text-xs leading-normal tracking-[0.03em] text-white/50 lg:mt-[42px] lg:text-sm lg:tracking-[0.01em]`}>
-            By sharing your email, you agree to our{" "}
-            <Link href={privacy.href} className="underline-offset-2 transition-colors hover:text-white hover:underline">
-              {privacy.label}
+              Let’s Talk
             </Link>
-            .
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:gap-x-[74px]">
+            <FooterColumn title="Pages">
+              <nav aria-label="Footer">
+                <ul className="mt-[15px] leading-[29px]">
+                  {footerNav.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={TEXT_LINK}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </FooterColumn>
+
+            <FooterColumn title="Contact">
+              <ul className="mt-[17px] leading-[26px]">
+                <li>
+                  <a href={`mailto:${contact.email}`} className={TEXT_LINK}>
+                    {contact.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={TEXT_LINK}>
+                    {contact.phone}
+                  </a>
+                </li>
+              </ul>
+            </FooterColumn>
+
+            <FooterColumn title="Address">
+              <address className="mt-[17px] leading-[26px] not-italic">
+                {contact.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </FooterColumn>
+          </div>
+        </div>
+
+        {/* The name, set to 87% of the content width (Inter ExtraBold is 4.716× its size wide). */}
+        <div aria-hidden className="border-y border-white/10 pt-[max(32px,6.4cqi)] pb-[max(30px,6.1cqi)]">
+          <p className={`${TRIM} text-center text-[18.45cqi] leading-none font-extrabold tracking-[-0.02em] uppercase`}>
+            {name}
           </p>
         </div>
 
-        <div className="col-span-3 lg:row-start-2 lg:mb-[11px] lg:self-end">
-          <SiteLogo />
-          <p className={`${TRIM} mt-[27px] text-sm`}>
+        <div className="flex flex-col-reverse items-start gap-5 pt-[25px] pb-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-white/50 md:text-base">
             © <CurrentYear /> {name}. All rights reserved.
           </p>
+          <ul className="flex gap-3">
+            {social.map((link) => (
+              <li key={link.network}>
+                <a
+                  href={link.href}
+                  aria-label={link.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex size-[30px] items-center justify-center rounded-md bg-brand text-white transition-colors duration-200 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <SocialIcon network={link.network} className="size-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

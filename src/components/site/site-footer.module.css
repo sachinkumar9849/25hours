@@ -1,0 +1,9 @@
+/*
+ * Soft light rising from the bottom edge: indigo in the left corner and the
+ * brand red further in, fading out before the top of the footer.
+ */
+.glow {
+  background-image:
+    radial-gradient(32% 60% at 0% 100%, rgb(58 66 168 / 0.42), transparent),
+    radial-gradient(34% 55% at 36% 100%, rgb(152 0 1 / 0.5), transparent);
+}

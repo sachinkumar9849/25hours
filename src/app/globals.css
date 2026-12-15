@@ -52,15 +52,15 @@
  *
  * Anton is set at `--display-condense` of the size its cap height calls for
  * (cap height = 1760/2048 em), then stretched back to full height. That gives a
- * narrower cut of the face while line widths stay driven by the text.
+ * narrower cut of the face while line widths stay driven by the text. Set
+ * `--display-condense` above 1 for a wider, extended-looking cut.
  */
 @utility display-line {
-  --display-condense: 0.88;
   display: flex;
   align-items: flex-end;
   height: var(--cap-height);
   font-family: var(--font-display);
-  font-size: calc(var(--cap-height) / 0.859375 * var(--display-condense));
+  font-size: calc(var(--cap-height) / 0.859375 * var(--display-condense, 0.88));
   word-spacing: -0.1em;
   white-space: nowrap;
   text-transform: uppercase;
@@ -69,7 +69,7 @@
 @utility display-line-glyphs {
   display: block;
   transform-origin: bottom;
-  scale: 1 calc(1 / var(--display-condense));
+  scale: 1 calc(1 / var(--display-condense, 0.88));
   /* Trim to cap height / baseline; line-height is the fallback without `text-box`. */
   line-height: 0.859375;
   text-box: trim-both cap alphabetic;

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { cn } from "@/lib/utils";
 
 /*
  * Fixed page background that content scrolls over: a line grid on the left
@@ -8,6 +9,10 @@ import type { CSSProperties } from "react";
  * 1910px-wide reference screen) and scales with the viewport. The ring centre
  * sits in the middle of the right half (74.76% across) at mid-viewport height,
  * and the grid is aligned to it, as in the reference design.
+ *
+ * Lines use `--color-line`; override it through `className` to re-tint the
+ * backdrop, e.g. inside a coloured section (which must clip it, see
+ * <ServicesSection>).
  */
 const RING_FRAME = { width: 955, height: 885 };
 const RING_CENTER = { x: 473, y: 408 };
@@ -33,9 +38,9 @@ const gridAlignment = {
   "--grid-y": "calc(50% + 0.05 * var(--grid-size))",
 } as CSSProperties;
 
-export function PageBackdrop() {
+export function PageBackdrop({ className }: { className?: string }) {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+    <div aria-hidden className={cn("pointer-events-none fixed inset-0 -z-10", className)}>
       <div
         style={gridAlignment}
         className="bg-grid absolute inset-0 bg-center md:right-1/2 md:border-r md:border-line md:bg-position-[var(--grid-x)_var(--grid-y)]"

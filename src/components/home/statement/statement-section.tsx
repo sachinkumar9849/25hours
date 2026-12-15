@@ -6,7 +6,8 @@ import donutStack from "@/assets/images/statement/donut-stack.jpg";
 import headphonesYellow from "@/assets/images/statement/headphones-yellow.jpg";
 import paintBrushes from "@/assets/images/statement/paint-brushes.jpg";
 import tennisCourt from "@/assets/images/statement/tennis-court.jpg";
-import { ScrollScene } from "./scroll-scene";
+import { ScrollScene } from "@/components/ui/scroll-scene";
+import { splitWords } from "@/lib/split-words";
 import styles from "./statement.module.css";
 
 /** One entry per line as set on desktop; on mobile the text wraps freely. */
@@ -86,16 +87,7 @@ const CARDS: StatementCard[] = [
   },
 ];
 
-/* Split into words once, numbering them across lines for the reveal. */
-const LINES = STATEMENT_LINES.reduce<{ words: { text: string; index: number }[] }[]>(
-  (lines, line) => {
-    const start = lines.reduce((count, l) => count + l.words.length, 0);
-    const words = line.split(" ").map((text, i) => ({ text, index: start + i }));
-    return [...lines, { words }];
-  },
-  [],
-);
-const WORD_COUNT = LINES.reduce((count, line) => count + line.words.length, 0);
+const { lines: LINES, count: WORD_COUNT } = splitWords(STATEMENT_LINES);
 
 /*
  * Desktop type comes from the same 1910px reference: caps 76.5px on a 95px
@@ -112,7 +104,7 @@ export function StatementSection() {
         >
           {LINES.map((line, lineIndex) => (
             <span key={lineIndex} className="md:block">
-              {line.words.map((word, wordIndex) => (
+              {line.map((word, wordIndex) => (
                 <span key={word.index}>
                   {wordIndex > 0 && " "}
                   <span

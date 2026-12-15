@@ -7,6 +7,12 @@ const REVEAL_START = 0.78;
 const REVEAL_END = 0.47;
 /** Parallax layers sit at their resting position when the target's top is at 26%. */
 const PARALLAX_ANCHOR = 0.26;
+/**
+ * `--progress` is 0 when the target's top is at 71% of the viewport. (The
+ * reference measures from 75% with an untrimmed text box; 71% reproduces its
+ * screenshots with our cap-trimmed box.)
+ */
+const PROGRESS_START = 0.71;
 
 type ScrollSceneProps = {
   children: ReactNode;
@@ -25,6 +31,9 @@ const ENTER_THRESHOLD = 0.4;
  * - `--reveal`: 0 → 1 across the reveal range above.
  * - `--scroll-offset`: target top minus the parallax anchor, in px. Layers
  *   multiply it by a speed factor to drift faster or slower than the page.
+ * - `--progress`: distance the target's top has travelled past 71% of the
+ *   viewport, in target heights (unclamped, so it keeps growing past 1). Lets a
+ *   word light up after a fixed share of that travel each.
  *
  * Marks each `[data-enter]` element with `data-entered` once 40% of it is on
  * screen, and clears it after it leaves through the bottom, so its entrance
@@ -71,6 +80,7 @@ export function ScrollScene({ children, className }: ScrollSceneProps) {
 
       scene.style.setProperty("--reveal", reveal.toFixed(4));
       scene.style.setProperty("--scroll-offset", (top - viewport * PARALLAX_ANCHOR).toFixed(1));
+      scene.style.setProperty("--progress", ((viewport * PROGRESS_START - top) / height).toFixed(4));
     };
 
     const schedule = () => {

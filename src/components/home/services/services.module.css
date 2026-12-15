@@ -1,0 +1,43 @@
+/* Text boxes run from cap top to baseline, so spacing is measured from the ink. */
+.trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Scroll reveal (driven by <ScrollScene>'s `--progress`): word i turns full
+ * white once the list’s top has travelled 5% × i of its height past 71% of
+ * the viewport; until then it shows at 25%. Without JavaScript all words are lit.
+ */
+.word {
+  --lit: clamp(0, round(up, var(--progress, 99) - 0.05 * var(--word-index), 1), 1);
+  opacity: calc(0.25 + 0.75 * var(--lit));
+  transition: opacity 0.4s ease-out;
+}
+
+/* Sits on the baseline, exactly cap height tall (Inter: 0.727em). */
+.slash {
+  display: inline-block;
+  height: 0.727em;
+  width: auto;
+  vertical-align: baseline;
+}
+
+/* Headline fades in once 40% of it is on screen (replays after it leaves through the bottom). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] .headline:not([data-entered]) {
+    opacity: 0;
+  }
+
+  .headline[data-entered] {
+    animation: fade-in 1.25s ease both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

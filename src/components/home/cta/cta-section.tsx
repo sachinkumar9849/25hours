@@ -19,8 +19,8 @@ export function CtaSection() {
         className="flex flex-col items-center gap-[calc(var(--cap-height)*0.12)] [--cap-height:8.2vw] md:[--cap-height:6.73vw]"
       >
         <span className="sr-only">Let’s build something that drives your growth</span>
-        <DisplayLine className="[--display-condense:0.88]">Let’s build something that</DisplayLine>
-        <DisplayLine className="[--display-condense:1.18]">Drives your growth</DisplayLine>
+        <DisplayLine className="[--display-condense:0.88]">LET'S GROW</DisplayLine>
+        <DisplayLine className="[--display-condense:1.18]">TOGETHER</DisplayLine>
       </h2>
 
       <ButtonLink href={siteConfig.cta.href} size="xl" className="mt-[30px] w-4/5 md:mt-16 md:w-auto">

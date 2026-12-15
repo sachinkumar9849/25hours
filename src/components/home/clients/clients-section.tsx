@@ -51,9 +51,11 @@ export function ClientsSection() {
           data-enter
           className={cn(styles.fade, "[--cap-height:7.9vw] md:[--cap-height:6.91vw]")}
         >
-          <span className="sr-only">Clients</span>
+          <span className="sr-only">Our Clients</span>
+          
           {/* Set wide, like the reference's extended cut. */}
-          <DisplayLine className="[--display-condense:1.16]">Clients</DisplayLine>
+          <DisplayLine className="[--display-condense:1.16] flex justify-center mb-2"> Our </DisplayLine>
+           <DisplayLine className="[--display-condense:1.16]">  Clients</DisplayLine>
         </h2>
         <p
           data-enter

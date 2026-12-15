@@ -1,0 +1,85 @@
+/*
+ * Image change: a brand-red curtain wipes in from the screen edge the image
+ * bleeds off, the next photo follows a beat behind it, and the photo settles
+ * from a slight zoom. The incoming slide sits above the outgoing one, which
+ * stays visible underneath until it is fully covered.
+ */
+.slide {
+  --wipe-duration: 0.85s;
+  --wipe-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --wipe-lag: 0.12s;
+  --settle-duration: 1.3s;
+  --settle-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wipe-start: calc(var(--wipe-delay, 0s) + var(--wipe-lag));
+
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.slide[data-from="right"] {
+  --wipe-from: inset(0 0 0 100%);
+}
+
+.slide[data-from="left"] {
+  --wipe-from: inset(0 100% 0 0);
+}
+
+.slide[data-state="previous"] {
+  z-index: 1;
+  visibility: visible;
+}
+
+.slide[data-state="active"] {
+  z-index: 2;
+  visibility: visible;
+}
+
+.curtain,
+.frame,
+.picture {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  overflow: hidden;
+}
+
+.slide[data-state="active"] .curtain {
+  animation: wipe var(--wipe-duration) var(--wipe-ease) var(--wipe-delay, 0s) both;
+}
+
+.slide[data-state="active"] .frame {
+  animation: wipe var(--wipe-duration) var(--wipe-ease) var(--wipe-start) both;
+}
+
+.slide[data-state="active"] .picture {
+  animation: settle var(--settle-duration) var(--settle-ease) var(--wipe-start) both;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: var(--wipe-from);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-state="active"] .curtain,
+  .slide[data-state="active"] .frame,
+  .slide[data-state="active"] .picture {
+    animation: none;
+  }
+}

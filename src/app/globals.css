@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #060616;
+  /* Brand palette: red + white. */
+  --color-brand: #980001;
+  --color-brand-foreground: #ffffff;
+  /* Hairlines used for the header divider and background grid / rings. */
+  --color-hairline: rgb(255 255 255 / 0.09);
+  --color-line: rgb(255 255 255 / 0.15);
+  /* Site header height, border included (mobile / md and up). */
+  --spacing-header-sm: 72px;
+  --spacing-header: 88px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink font-sans text-white;
+  }
+
+  ::selection {
+    @apply bg-brand text-brand-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Square line grid. Cell size scales with the viewport so the pattern keeps
+ * the same proportions as the layout (65.5px cells on a 1910px-wide screen).
+ * Position it with `bg-position-*`.
+ */
+@utility bg-grid {
+  --grid-size: clamp(36px, 3.43vw, 80px);
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/*
+ * Oversized, condensed display line (see <DisplayLine>). Size it with
+ * `--cap-height`: the box is exactly cap height tall and sits on the baseline,
+ * so it aligns flush with neighbouring elements.
+ *
+ * Anton is set at `--display-condense` of the size its cap height calls for
+ * (cap height = 1760/2048 em), then stretched back to full height. That gives a
+ * narrower cut of the face while line widths stay driven by the text.
+ */
+@utility display-line {
+  --display-condense: 0.88;
+  display: flex;
+  align-items: flex-end;
+  height: var(--cap-height);
+  font-family: var(--font-display);
+  font-size: calc(var(--cap-height) / 0.859375 * var(--display-condense));
+  word-spacing: -0.1em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+@utility display-line-glyphs {
+  display: block;
+  transform-origin: bottom;
+  scale: 1 calc(1 / var(--display-condense));
+  /* Trim to cap height / baseline; line-height is the fallback without `text-box`. */
+  line-height: 0.859375;
+  text-box: trim-both cap alphabetic;
 }

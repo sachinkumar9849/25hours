@@ -1,11 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import activewearSky from "@/assets/images/statement/activewear-sky.jpg";
-import donutStack from "@/assets/images/statement/donut-stack.jpg";
-import headphonesYellow from "@/assets/images/statement/headphones-yellow.jpg";
-import paintBrushes from "@/assets/images/statement/paint-brushes.jpg";
-import tennisCourt from "@/assets/images/statement/tennis-court.jpg";
+import animation2d from "@/assets/images/statement/2DAnimation.webp";
+import applicationDevelopment from "@/assets/images/statement/ApplicationDevelopment.webp";
+import brandIdentity from "@/assets/images/statement/BrandIdentity.webp";
+import packaging from "@/assets/images/statement/Packaging.webp";
 import { ScrollScene } from "@/components/ui/scroll-scene";
 import { splitWords } from "@/lib/split-words";
 import styles from "./statement.module.css";
@@ -41,49 +40,40 @@ type StatementCard = {
 
 const CARDS: StatementCard[] = [
   {
-    image: paintBrushes,
-    label: "Art Direction",
-    description: "Art direction + brand identity for an independent paint studio",
-    href: "/work/art-direction",
+    image: packaging,
+    label: "Packaging",
+    description: "Pouch packaging design for a premium coffee range",
+    href: "/work/packaging",
     side: "left",
     size: "lg",
     top: "-2.3vw",
   },
   {
-    image: donutStack,
-    label: "Food & Drink",
-    description: "Brand refresh + Shopify storefront for an artisan bakery",
-    href: "/work/food-and-drink",
+    image: brandIdentity,
+    label: "Brand Identity",
+    description: "Logo and visual identity for De Bhatti",
+    href: "/work/brand-identity",
     side: "right",
     size: "sm",
     top: "16.07vw",
   },
   {
-    image: activewearSky,
-    label: "Activewear",
-    description: "Headless ecommerce build for a performance activewear label",
-    href: "/work/activewear",
+    image: applicationDevelopment,
+    label: "Application Development",
+    description: "Mobile app design and development, from sign-up to dashboard",
+    href: "/work/application-development",
     side: "left",
     size: "sm",
     top: "29.42vw",
   },
   {
-    image: headphonesYellow,
-    label: "Audio Tech",
-    description: "Launch campaign + product site for premium wireless headphones",
-    href: "/work/audio-tech",
+    image: animation2d,
+    label: "2D Animation",
+    description: "Character animation for a digital payments campaign",
+    href: "/work/2d-animation",
     side: "right",
     size: "lg",
     top: "42.83vw",
-  },
-  {
-    image: tennisCourt,
-    label: "Tennis Club",
-    description: "Membership platform + court booking for a private tennis club",
-    href: "/work/tennis-club",
-    side: "left",
-    size: "sm",
-    top: "61.2vw",
   },
 ];
 

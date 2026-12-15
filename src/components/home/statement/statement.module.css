@@ -52,6 +52,16 @@
   outline: 2px solid #fff;
 }
 
+/* Hairline edge, so dark artwork still reads as a card on the dark page. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  pointer-events: none;
+}
+
 /*
  * Card content, after the reference's Qi "interactive banner" (from-bottom
  * layout): the label sits at the bottom over a soft gradient. On hover the

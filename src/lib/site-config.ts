@@ -11,13 +11,16 @@ type SiteConfig = {
   cta: NavItem;
   /** Footer "Pages" column. */
   footerNav: readonly NavItem[];
-  contact: { email: string; phone: string; address: readonly string[] };
+  contact: { email: string; phone: string; offices: readonly Office[] };
   social: readonly SocialLink[];
 };
 
 export type SocialNetwork = "linkedin" | "facebook" | "instagram" | "tiktok";
 
 export type SocialLink = { network: SocialNetwork; label: string; href: string };
+
+/** An office address: a short label (the country) and its address lines. */
+export type Office = { label: string; lines: readonly string[] };
 
 /** Single source of truth for global, site-wide content. */
 export const siteConfig: SiteConfig = {
@@ -38,11 +41,13 @@ export const siteConfig: SiteConfig = {
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
   ],
-  // PLACEHOLDER: replace with 25 Hours' real email, phone and address.
   contact: {
-    email: "hello@example.com",
-    phone: "+000 000 000 0000",
-    address: ["25 Hours", "Street address, City"],
+    email: "tshitiz@25hours.live",
+    phone: "+977 9828833396",
+    offices: [
+      { label: "Nepal", lines: ["Manbhawan, Lalitpur, Nepal"] },
+      { label: "US", lines: ["3314 Market St", "Camp Hill, PA 17011"] },
+    ],
   },
   // PLACEHOLDER: replace each "#" with the 25 Hours profile URL.
   social: [

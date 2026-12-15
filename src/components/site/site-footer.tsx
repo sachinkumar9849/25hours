@@ -20,9 +20,17 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+function FooterColumn({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div>
+    <div className={className}>
       <h3 className={`${TRIM} text-sm text-brand-bright`}>{title}</h3>
       {children}
     </div>
@@ -40,8 +48,8 @@ export function SiteFooter() {
   return (
     <footer className={cn(styles.glow, "relative overflow-hidden bg-ink text-white")}>
       <div className="@container mx-auto max-w-[1552px] px-5 md:px-[50px]">
-        <div className="flex flex-col gap-12 pt-16 pb-12 lg:flex-row lg:justify-between lg:gap-10 lg:pt-20 lg:pb-[61px]">
-          <div className="lg:mt-1">
+        <div className="flex flex-col gap-12 pt-16 pb-12 lg:pt-20 lg:pb-[61px] xl:flex-row xl:justify-between xl:gap-10">
+          <div className="xl:mt-1">
             <h2 className={`${TRIM} text-[28px] leading-[1.14] tracking-[-0.01em] md:text-4xl`}>
               <span className="block">You have a project idea?</span>
               <span className="block">Let’s talk about it!</span>
@@ -84,14 +92,22 @@ export function SiteFooter() {
               </ul>
             </FooterColumn>
 
-            <FooterColumn title="Address">
-              <address className="mt-[17px] leading-[26px] not-italic">
-                {contact.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
+            {/* Full width on phones, with the offices side by side under Pages / Contact. */}
+            <FooterColumn title="Address" className="max-sm:col-span-2">
+              <ul className="mt-[17px] grid grid-cols-2 gap-x-6 gap-y-4 leading-[26px] sm:grid-cols-1">
+                {contact.offices.map((office) => (
+                  <li key={office.label}>
+                    <span className="block text-white/50">{office.label}</span>
+                    <address className="not-italic">
+                      {office.lines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
+                  </li>
                 ))}
-              </address>
+              </ul>
             </FooterColumn>
           </div>
         </div>

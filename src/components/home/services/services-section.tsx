@@ -13,17 +13,23 @@ import styles from "./services.module.css";
  * it fits the section at every desktop width.
  */
 const SERVICE_LINES = [
-  "Digital Marketing / Brand",
-  "Identity / SEO and ASO /",
+  "Digital Marketing / ",
+  "Brand Identity  /",
+  "SEO and ASO /",
   "Web Development /",
   "Application Development /",
-  "Packaging / Motion",
-  "Graphics / Photography",
-  "and Videography /",
+  "Packaging / ",
+  "Motion Graphics /",
+  "Photography and ",
+  "Videography /",
   "2D Animation",
 ];
 
-const SERVICES = SERVICE_LINES.join(" ").split(" / ");
+/** The services themselves, for the screen-reader list. */
+const SERVICES = SERVICE_LINES.join(" ")
+  .split("/")
+  .map((service) => service.trim().replace(/\s+/g, " "))
+  .filter(Boolean);
 
 /*
  * Words grouped into units that never break inside, for when the text wraps

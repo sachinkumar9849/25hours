@@ -1,0 +1,70 @@
+/*
+ * Brand-red band behind highlighted words (white on #980001). The box is the
+ * words' cap height (trimmed text box); the band bleeds a little past it.
+ */
+.highlight {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  /* Clears the band's bleed, so it never touches the word before it. */
+  margin-left: 0.14em;
+  text-box: trim-both cap alphabetic;
+}
+
+.highlight::before {
+  content: "";
+  position: absolute;
+  inset: -0.09em -0.14em;
+  z-index: -1;
+  background: var(--color-brand);
+  transform-origin: left;
+}
+
+/*
+ * Entrances, started by <ScrollScene> (`data-entered`) once 40% of the element
+ * is on screen: tagline lines rise one after another, then the band wipes in
+ * from the left; the lower row fades up. Hidden only once the effect is live.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] .reveal:not([data-entered]) .line,
+  [data-motion-ready] .fade:not([data-entered]) {
+    opacity: 0;
+  }
+
+  [data-motion-ready] .reveal:not([data-entered]) .highlight::before {
+    scale: 0 1;
+  }
+
+  .reveal[data-entered] .line {
+    --rise: 60%;
+    animation: rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--line-index) * 0.12s) both;
+  }
+
+  .reveal[data-entered] .highlight::before {
+    animation: wipe 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.55s both;
+  }
+
+  .fade[data-entered] {
+    animation: rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 2.5rem);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes wipe {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}

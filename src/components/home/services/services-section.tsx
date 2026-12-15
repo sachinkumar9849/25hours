@@ -1,29 +1,47 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { PageBackdrop } from "@/components/site/page-backdrop";
 import { ButtonLink } from "@/components/ui/button-link";
 import { DisplayLine } from "@/components/ui/display-line";
 import { ScrollScene } from "@/components/ui/scroll-scene";
 import { cn } from "@/lib/utils";
-import { splitWords } from "@/lib/split-words";
+import { splitWords, type IndexedWord } from "@/lib/split-words";
 import styles from "./services.module.css";
 
-/** One entry per line as set on desktop; on mobile the text wraps freely. */
+/**
+ * One entry per line as set on desktop; on mobile the text wraps freely.
+ * Keep each line within ~14.2em (the longest, "Application Development /") so
+ * it fits the section at every desktop width.
+ */
 const SERVICE_LINES = [
-  "New Brand Launches /",
-  "Store Overhauls /",
-  "Shopify Theme",
-  "Customization / Shopify",
-  "Migration / Landing Page",
-  "Design & Development /",
-  "Product Page",
-  "Optimization /",
-  "Conversion Rate",
-  "Optimization / Ongoing",
-  "Growth Support",
+  "Digital Marketing / Brand",
+  "Identity / SEO and ASO /",
+  "Web Development /",
+  "Application Development /",
+  "Packaging / Motion",
+  "Graphics / Photography",
+  "and Videography /",
+  "2D Animation",
 ];
 
 const SERVICES = SERVICE_LINES.join(" ").split(" / ");
-const { lines: LINES } = splitWords(SERVICE_LINES);
+
+/*
+ * Words grouped into units that never break inside, for when the text wraps
+ * freely (mobile): a slash stays with the word before it, and the last two
+ * words stay together, so no line starts with a slash or ends the list alone.
+ */
+const LINE_UNITS = splitWords(SERVICE_LINES).lines.map((line, lineIndex, lines) => {
+  const units = line.reduce<IndexedWord[][]>((grouped, word) => {
+    if (word.text === "/" && grouped.length > 0) grouped[grouped.length - 1].push(word);
+    else grouped.push([word]);
+    return grouped;
+  }, []);
+  if (lineIndex === lines.length - 1 && units.length > 1) {
+    const [beforeLast, last] = units.splice(-2);
+    units.push([...beforeLast, ...last]);
+  }
+  return units;
+});
 
 /**
  * Cap-height slash, drawn to match the reference (a lighter stroke than the
@@ -37,7 +55,6 @@ function Slash() {
     </svg>
   );
 }
-
 
 /*
  * Brand-red panel that scrolls over the dark page. It carries its own copy of
@@ -73,8 +90,7 @@ export function ServicesSection() {
         </h2>
 
         <p className={cn(styles.trim, "mt-10 w-4/5 text-sm leading-normal md:mt-[119px] md:w-[max(29%,24rem)] md:text-base")}>
-          From initial strategy to launch and ongoing refinement, we design and develop ecommerce
-          storefronts built to lead, evolve, and move with your business.
+          At 25 Hours, Ideation is a necessity. Marketing is more than a brochure, pen, tradeshow or even a website. Through intelligent planning that is smartly executed, we can help you reap brilliant, quantifiable results. We are also into building sophisticated systems and applications.
         </p>
 
         {/* Visual list with the scroll reveal; screen readers get the list below. */}
@@ -83,21 +99,28 @@ export function ServicesSection() {
           data-scroll-target
           className={cn(
             styles.trim,
-            "mt-10 max-w-[1400px] text-[9vw] leading-none font-medium uppercase md:mt-[127px] md:text-[clamp(34px,5.6vw,101.8px)] md:leading-[0.884] md:tracking-[-0.01em]",
+            "mt-10 text-[8.5vw] leading-none font-medium uppercase md:mt-[127px] md:text-[clamp(34px,5.6vw,101.8px)] md:leading-[0.884] md:tracking-[-0.01em]",
           )}
         >
-          {LINES.map((line, lineIndex) => (
+          {LINE_UNITS.map((units, lineIndex) => (
             <span key={lineIndex} className="md:block">
-              {line.map((word, wordIndex) => (
-                <span key={word.index}>
-                  {wordIndex > 0 && " "}
-                  <span
-                    className={styles.word}
-                    style={{ "--word-index": word.index } as CSSProperties}
-                  >
-                    {word.text === "/" ? <Slash /> : word.text}
+              {units.map((unit, unitIndex) => (
+                <Fragment key={unit[0].index}>
+                  {unitIndex > 0 && " "}
+                  <span className="whitespace-nowrap">
+                    {unit.map((word, wordIndex) => (
+                      <Fragment key={word.index}>
+                        {wordIndex > 0 && " "}
+                        <span
+                          className={styles.word}
+                          style={{ "--word-index": word.index } as CSSProperties}
+                        >
+                          {word.text === "/" ? <Slash /> : word.text}
+                        </span>
+                      </Fragment>
+                    ))}
                   </span>
-                </span>
+                </Fragment>
               ))}{" "}
             </span>
           ))}

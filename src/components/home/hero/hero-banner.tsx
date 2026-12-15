@@ -1,6 +1,6 @@
 import portraitBrickStreet from "@/assets/images/hero/portrait-brick-street.jpg";
 import portraitBurgundyCoat from "@/assets/images/hero/portrait-burgundy-coat.jpg";
-import portraitPinkBackdrop from "@/assets/images/hero/portrait-pink-backdrop.jpg";
+// import portraitPinkBackdrop from "@/assets/images/hero/portrait-pink-backdrop.jpg";
 import portraitRedHair from "@/assets/images/hero/portrait-red-hair.jpg";
 import portraitRedSweater from "@/assets/images/hero/portrait-red-sweater.jpg";
 import portraitStudio from "@/assets/images/hero/portrait-studio.jpg";
@@ -16,11 +16,11 @@ const hero = {
     [
       { src: portraitRedSweater, alt: "Woman in a red sweater laughing" },
       { src: portraitStudio, alt: "Close-up portrait of a woman against a red wall" },
-      { src: portraitPinkBackdrop, alt: "Woman with natural curls against a pink backdrop" },
+     
     ],
     [
       { src: portraitRedHair, alt: "Woman with red hair smiling and pointing" },
-      { src: portraitBrickStreet, alt: "Man in a leather jacket in front of a brick building" },
+      
       { src: portraitBurgundyCoat, alt: "Woman in a burgundy coat carrying shopping bags", focus: "50% 35%" },
     ],
   ],

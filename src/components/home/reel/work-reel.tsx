@@ -21,8 +21,8 @@ const MOBILE_COLUMNS: Column[] = [
   { items: [WORK.animation2d, WORK.seoAso, WORK.brandIdentity], phase: 0.5 },
 ];
 
-/** Every piece once, for screen readers: the moving columns repeat them. */
-const PIECES = Object.values(WORK);
+/** Every piece the reel shows, once, for screen readers: the moving columns repeat them. */
+const PIECES = [...new Set(DESKTOP_COLUMNS.flatMap((column) => column.items))];
 
 type ReelGridProps = {
   columns: Column[];

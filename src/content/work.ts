@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import animation2d from "@/assets/images/statement/2DAnimation.webp";
 import applicationDevelopment from "@/assets/images/statement/ApplicationDevelopment.webp";
 import brandIdentity from "@/assets/images/statement/BrandIdentity.webp";
+import digitalMarketing from "@/assets/images/statement/DigitalMarketing.webp";
 import packaging from "@/assets/images/statement/Packaging.webp";
 import seoAso from "@/assets/images/statement/SEOASO.webp";
 import webDevelopment from "@/assets/images/statement/WebDevelopment1.webp";
@@ -19,6 +20,13 @@ export type WorkItem = {
 
 /** Portfolio pieces shown on the home page (statement cards, work reel). */
 export const WORK = {
+  digitalMarketing: {
+    image: digitalMarketing,
+    alt: "Whirlpool kitchen chimney ad: Experience uninterrupted cooking moments",
+    label: "Digital Marketing",
+    description: "Product ad creatives for Whirlpool home appliances",
+    href: "/work/digital-marketing",
+  },
   packaging: {
     image: packaging,
     alt: "Three NOON pouches in dark green and kraft paper",

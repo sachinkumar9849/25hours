@@ -27,17 +27,24 @@ const STATEMENT_LINES = [
 type StatementCard = WorkItem & {
   side: "left" | "right";
   size: "lg" | "sm";
-  /** Offset from the top of the text at rest (from a 1910px-wide reference). */
+  /** Offset from the top of the text at rest, in vw. */
   top: string;
 };
 
+/*
+ * Seven cards alternating sides, 13vw apart, so each side's cards are 26vw
+ * apart (large cards are 20vw, small 15vw). On phones they fill a two-column
+ * grid in this order, and the odd last card spans the row: Web Development,
+ * a browser window on black, crops well to that wide shape.
+ */
 const CARDS: StatementCard[] = [
   { ...WORK.packaging, side: "left", size: "lg", top: "-2.3vw" },
-  { ...WORK.brandIdentity, side: "right", size: "sm", top: "16.07vw" },
-  { ...WORK.applicationDevelopment, side: "left", size: "sm", top: "29.42vw" },
-  { ...WORK.animation2d, side: "right", size: "lg", top: "42.83vw" },
-  { ...WORK.webDevelopment, side: "left", size: "sm", top: "61.2vw" },
-  { ...WORK.seoAso, side: "right", size: "sm", top: "68vw" },
+  { ...WORK.brandIdentity, side: "right", size: "sm", top: "10.7vw" },
+  { ...WORK.digitalMarketing, side: "left", size: "sm", top: "23.7vw" },
+  { ...WORK.animation2d, side: "right", size: "lg", top: "36.7vw" },
+  { ...WORK.applicationDevelopment, side: "left", size: "sm", top: "49.7vw" },
+  { ...WORK.seoAso, side: "right", size: "sm", top: "62.7vw" },
+  { ...WORK.webDevelopment, side: "left", size: "sm", top: "75.7vw" },
 ];
 
 const { lines: LINES, count: WORD_COUNT } = splitWords(STATEMENT_LINES);

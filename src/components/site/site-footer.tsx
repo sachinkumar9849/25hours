@@ -1,8 +1,10 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import hourglassMark from "@/assets/images/25.png";
 import { SocialIcon } from "./social-icon";
 import styles from "./site-footer.module.css";
 
@@ -94,11 +96,22 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* The name, set to 87% of the content width (Inter ExtraBold is 4.716× its size wide). */}
-        <div aria-hidden className="border-y border-white/10 pt-[max(32px,6.4cqi)] pb-[max(30px,6.1cqi)]">
-          <p className={`${TRIM} text-center text-[18.45cqi] leading-none font-extrabold tracking-[-0.02em] uppercase`}>
-            {name}
-          </p>
+        {/*
+          The hourglass "25" mark beside HOURS, together 87% of the content width.
+          The mark is one cap height tall (Inter's cap is 0.7275em); the PNG's
+          transparent bottom rows are cropped off so its ink sits on the baseline.
+        */}
+        <div
+          aria-hidden
+          className="flex items-end justify-center gap-[0.2em] border-y border-white/10 pt-[max(32px,6.4cqi)] pb-[max(30px,6.1cqi)] text-[19.45cqi] leading-none"
+        >
+          <Image
+            src={hourglassMark}
+            alt=""
+            sizes="(min-width: 1552px) 255px, 18vw"
+            className="aspect-[446/360] h-[0.7275em] w-auto object-cover object-top"
+          />
+          <p className={`${TRIM} font-extrabold tracking-[-0.02em]`}>HOURS</p>
         </div>
 
         <div className="flex flex-col-reverse items-start gap-5 pt-[25px] pb-10 sm:flex-row sm:items-center sm:justify-between">

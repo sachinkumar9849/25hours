@@ -1,13 +1,8 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import animation2d from "@/assets/images/statement/2DAnimation.webp";
-import applicationDevelopment from "@/assets/images/statement/ApplicationDevelopment.webp";
-import brandIdentity from "@/assets/images/statement/BrandIdentity.webp";
-import packaging from "@/assets/images/statement/Packaging.webp";
-import seoAso from "@/assets/images/statement/SEOASO.webp";
-import webDevelopment from "@/assets/images/statement/WebDevelopment1.webp";
 import { ScrollScene } from "@/components/ui/scroll-scene";
+import { WORK, type WorkItem } from "@/content/work";
 import { splitWords } from "@/lib/split-words";
 import styles from "./statement.module.css";
 
@@ -28,12 +23,8 @@ const STATEMENT_LINES = [
   "dollar enterprises.",
 ];
 
-type StatementCard = {
-  image: StaticImageData;
-  label: string;
-  /** Revealed under the label on hover / keyboard focus. */
-  description: string;
-  href: string;
+/** A work item placed on the page; its description shows on hover / keyboard focus. */
+type StatementCard = WorkItem & {
   side: "left" | "right";
   size: "lg" | "sm";
   /** Offset from the top of the text at rest (from a 1910px-wide reference). */
@@ -41,60 +32,12 @@ type StatementCard = {
 };
 
 const CARDS: StatementCard[] = [
-  {
-    image: packaging,
-    label: "Packaging",
-    description: "Pouch packaging design for a premium coffee range",
-    href: "/work/packaging",
-    side: "left",
-    size: "lg",
-    top: "-2.3vw",
-  },
-  {
-    image: brandIdentity,
-    label: "Brand Identity",
-    description: "Logo and visual identity for De Bhatti",
-    href: "/work/brand-identity",
-    side: "right",
-    size: "sm",
-    top: "16.07vw",
-  },
-  {
-    image: applicationDevelopment,
-    label: "Application Development",
-    description: "Mobile app design and development, from sign-up to dashboard",
-    href: "/work/application-development",
-    side: "left",
-    size: "sm",
-    top: "29.42vw",
-  },
-  {
-    image: animation2d,
-    label: "2D Animation",
-    description: "Character animation for a digital payments campaign",
-    href: "/work/2d-animation",
-    side: "right",
-    size: "lg",
-    top: "42.83vw",
-  },
-  {
-    image: webDevelopment,
-    label: "Web Development",
-    description: "Website design and build for a professional cleaning company",
-    href: "/work/web-development",
-    side: "left",
-    size: "sm",
-    top: "61.2vw",
-  },
-  {
-    image: seoAso,
-    label: "SEO and ASO",
-    description: "Search and channel growth, tracked from rankings to revenue",
-    href: "/work/seo-and-aso",
-    side: "right",
-    size: "sm",
-    top: "68vw",
-  },
+  { ...WORK.packaging, side: "left", size: "lg", top: "-2.3vw" },
+  { ...WORK.brandIdentity, side: "right", size: "sm", top: "16.07vw" },
+  { ...WORK.applicationDevelopment, side: "left", size: "sm", top: "29.42vw" },
+  { ...WORK.animation2d, side: "right", size: "lg", top: "42.83vw" },
+  { ...WORK.webDevelopment, side: "left", size: "sm", top: "61.2vw" },
+  { ...WORK.seoAso, side: "right", size: "sm", top: "68vw" },
 ];
 
 const { lines: LINES, count: WORD_COUNT } = splitWords(STATEMENT_LINES);

@@ -132,11 +132,11 @@ export function SiteFooter() {
           <p className={`${TRIM} font-brand font-[450]`}>HOURS</p>
         </div>
 
-        <div className="flex flex-col-reverse items-start gap-5 pt-[25px] pb-10 sm:flex-row sm:items-center sm:justify-between">
+        <div data-back-to-top-floor className="flex flex-col-reverse items-start gap-5 pt-[25px] pb-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-white/50 md:text-base">
             © <CurrentYear /> {name}. All rights reserved.
           </p>
-          <ul className="flex gap-3">
+          <ul data-back-to-top-avoid className="flex gap-3">
             {social.map((link) => (
               <li key={link.network}>
                 <a
